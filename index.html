@@ -167,9 +167,9 @@ if(old)products=products.map(p=>p.id===id?item:p);else products.unshift(item);sa
 function renderAdmin(){$("adminProducts").innerHTML=products.map(p=>`<div class="admin-item"><span><b>${esc(p.name)}</b><br>${money(p.price)} · ${esc(p.category)}</span><span class="admin-actions"><button data-edit="${esc(p.id)}">РЕДАГУВАТИ</button><button data-delete="${esc(p.id)}">ВИДАЛИТИ</button></span></div>`).join("");document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{let p=products.find(x=>x.id===b.dataset.edit);$("editId").value=p.id;$("pName").value=p.name;$("pPrice").value=p.price;$("pCategory").value=p.category;$("pSizes").value=(p.sizes||[]).join(", ");$("pColor").value=p.color||"";$("pDescription").value=p.description||"";$("pImageUrl").value=p.image?.startsWith("http")?p.image:"";$("formTitle").textContent="РЕДАГУВАТИ ТОВАР";$("manageTab").scrollIntoView({behavior:"smooth"})});document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("Видалити цей товар?")){products=products.filter(p=>p.id!==b.dataset.delete);saveProducts();renderProducts();renderAdmin()}});let orders=JSON.parse(localStorage.getItem(ORDERS)||"[]");$("adminOrders").innerHTML=orders.map(o=>`<div class="order-item"><b>${esc(o.date)} · ${money(o.total)}</b><p>${o.lines.map(esc).join("<br>")}</p><span>${esc(o.status)}</span></div>`).join("")||'<p class="muted">Замовлень поки немає.</p>'}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("manageTab").hidden=b.dataset.tab!=="manage";$("ordersTab").hidden=b.dataset.tab!=="orders"});
 renderProducts();renderCart();
-<script>
+
   const SUPABASE_URL = 'https://aihivstctcsppmetbcfo.supabase.co/rest/v1/';
   const SUPABASE_ANON_KEY = 'sb_publishable_Jue8FRl8UdyGRR8_mqcERg_e6gCMBSC';
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-</script>
+
 </script></body></html>
