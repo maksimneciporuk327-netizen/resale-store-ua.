@@ -131,7 +131,7 @@ document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("clic
 $("checkout").onclick=()=>{if(!cart.length){alert("Спочатку додай товар у кошик.");return}let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} — ${c.size} — ${p.price} грн`:""}).filter(Boolean);let total=cart.reduce((s,c)=>s+Number(products.find(p=>p.id===c.id)?.price||0),0);let msg=encodeURIComponent("Привіт! Хочу оформити замовлення в RESALE STORE UA:\n"+lines.join("\n")+"\nРазом: "+total+" грн\nІм'я:\nМісто / Нова пошта:\nТелефон:");window.open(TG+"?text="+msg,"_blank");let orders=JSON.parse(localStorage.getItem(ORDERS)||"[]");orders.unshift({date:new Date().toLocaleString("uk-UA"),lines,total,status:"Нове"});localStorage.setItem(ORDERS,JSON.stringify(orders));cart=[];saveCart();closeCart()};
 $("adminOpen").onclick=()=>openModal("adminModal");
  $("#loginBtn").onclick = async () => {
-  const email = prompt("maksimneciporuk326@gmail.com stasptashinskyi@gmail.com :");
+  const email = prompt("maksimneciporuk326@gmail.com stasptashinskyi@gmail.com maksimneciporuk327@gmail.com :");
   const password = prompt("g3642maksim:");
   if (!email || !password) return;
 
