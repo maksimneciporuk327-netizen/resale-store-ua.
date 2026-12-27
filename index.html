@@ -131,8 +131,11 @@ document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("clic
 $("checkout").onclick=()=>{if(!cart.length){alert("Спочатку додай товар у кошик.");return}let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} — ${c.size} — ${p.price} грн`:""}).filter(Boolean);let total=cart.reduce((s,c)=>s+Number(products.find(p=>p.id===c.id)?.price||0),0);let msg=encodeURIComponent("Привіт! Хочу оформити замовлення в RESALE STORE UA:\n"+lines.join("\n")+"\nРазом: "+total+" грн\nІм'я:\nМісто / Нова пошта:\nТелефон:");window.open(TG+"?text="+msg,"_blank");let orders=JSON.parse(localStorage.getItem(ORDERS)||"[]");orders.unshift({date:new Date().toLocaleString("uk-UA"),lines,total,status:"Нове"});localStorage.setItem(ORDERS,JSON.stringify(orders));cart=[];saveCart();closeCart()};
 $("adminOpen").onclick=()=>openModal("adminModal");
  $("#loginBtn").onclick = async () => {
-  const email = prompt("maksimneciporuk326@gmail.com stasptashinskyi@gmail.com maksimneciporuk327@gmail.com :");
-  const password = prompt("g3642maksim:");
+  const email = prompt("Введи email адміністратора:");
+
+if (!email || !password) return;
+  
+  const password = prompt("Введи пароль адміністратора:
   if (!email || !password) return;
 
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -165,8 +168,8 @@ function renderAdmin(){$("adminProducts").innerHTML=products.map(p=>`<div class=
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("manageTab").hidden=b.dataset.tab!=="manage";$("ordersTab").hidden=b.dataset.tab!=="orders"});
 renderProducts();renderCart();
 <script>
-  const SUPABASE_URL = https://aihivstctcsppmetbcfo.supabase.co/rest/v1/;
-  const SUPABASE_ANON_KEY = sb_publishable_Jue8FRl8UdyGRR8_mqcERg_e6gCMBSC;
+  const SUPABASE_URL = 'https://aihivstctcsppmetbcfo.supabase.co/rest/v1/';
+  const SUPABASE_ANON_KEY = 'sb_publishable_Jue8FRl8UdyGRR8_mqcERg_e6gCMBSC';
   const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 </script>
 </script></body></html>
