@@ -130,7 +130,32 @@ $("accountBtn").onclick=()=>openModal("accountModal");document.querySelectorAll(
 document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)}));
 $("checkout").onclick=()=>{if(!cart.length){alert("Спочатку додай товар у кошик.");return}let lines=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`${p.name} — ${c.size} — ${p.price} грн`:""}).filter(Boolean);let total=cart.reduce((s,c)=>s+Number(products.find(p=>p.id===c.id)?.price||0),0);let msg=encodeURIComponent("Привіт! Хочу оформити замовлення в RESALE STORE UA:\n"+lines.join("\n")+"\nРазом: "+total+" грн\nІм'я:\nМісто / Нова пошта:\nТелефон:");window.open(TG+"?text="+msg,"_blank");let orders=JSON.parse(localStorage.getItem(ORDERS)||"[]");orders.unshift({date:new Date().toLocaleString("uk-UA"),lines,total,status:"Нове"});localStorage.setItem(ORDERS,JSON.stringify(orders));cart=[];saveCart();closeCart()};
 $("adminOpen").onclick=()=>openModal("adminModal");
-$("loginBtn").onclick=()=>{alert("Захищений вхід адміністратора ще потрібно підключити через Supabase Auth. Не вводь тут пароль, доки це не налаштовано.")};
+ $("#loginBtn").onclick = async () => {
+  const email = prompt("maksimneciporuk326@gmail.com stasptashinskyi@gmail.com :");
+  const password = prompt("g3642maksim:");
+  if (!email || !password) return;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    alert("Помилка входу: " + error.message);
+    return;
+  }
+
+  const { data: adminRow, error: adminError } = await supabaseClient
+    .from("admins")
+    .select("email")
+    .eq("email", data.user.email)
+    .maybeSingle();
+
+  if (adminError || !adminRow) {
+    await supabaseClient.auth.signOut();
+    alert("Цей акаунт не має прав адміністратора.");
+    return;
+  }
+
+  openModal("adminModal");
+  renderAdmin();
+};
 function resetForm(){$("productForm").reset();$("editId").value="";$("formTitle").textContent="ДОДАТИ ТОВАР"}
 $("resetForm").onclick=resetForm;
 $("productForm").onsubmit=async e=>{e.preventDefault();let id=$("editId").value||"p"+Date.now();let old=products.find(p=>p.id===id);let image=$("pImageUrl").value.trim()||old?.image||"";let file=$("pImage").files[0];if(file)image=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
